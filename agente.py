@@ -3,10 +3,13 @@ import unicodedata
 import random
 import joblib
 import numpy as np
+import pandas as pd
 import nltk
 from nltk.tokenize import word_tokenize
 from nltk.corpus import stopwords
 from nltk.stem import SnowballStemmer
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.svm import SVC
 import tensorflow as tf
 from tensorflow.keras.utils import load_img, img_to_array
 
@@ -15,13 +18,31 @@ nltk.download('punkt', quiet=True)
 nltk.download('punkt_tab', quiet=True)
 nltk.download('stopwords', quiet=True)
 
-# cargar modelos guardados
-clf_texto = joblib.load("modelo_intenciones_svm.pkl")
-vec_texto = joblib.load("vectorizador_tfidf.pkl")
-cnn_visual = tf.keras.models.load_model("modelo_visual_resnet50.keras")
-
 stemmer = SnowballStemmer('spanish')
 stops = set(stopwords.words('spanish')) - {'cuando', 'cuanto', 'donde', 'como', 'cual', 'que', 'no'}
+
+def limpiar_texto(texto):
+    texto = texto.lower()
+    texto = ''.join(c for c in unicodedata.normalize('NFD', texto) if unicodedata.category(c) != 'Mn')
+    texto = re.sub(r'[^a-z0-9\s]', '', texto)
+    tokens = word_tokenize(texto, language='spanish')
+    tokens = [stemmer.stem(t) for t in tokens if t not in stops and len(t) > 1]
+    return " ".join(tokens)
+
+# cargar modelos guardados o reentrenar SVM local si cambia la version de scikit-learn
+try:
+    clf_texto = joblib.load("modelo_intenciones_svm.pkl")
+    vec_texto = joblib.load("vectorizador_tfidf.pkl")
+    _ = clf_texto.predict_proba(vec_texto.transform(["prueba"]))
+except Exception:
+    df_int = pd.read_csv("dataset_intenciones.csv")
+    df_int['limpio'] = df_int['texto'].apply(limpiar_texto)
+    vec_texto = TfidfVectorizer(ngram_range=(1, 2))
+    X_vec = vec_texto.fit_transform(df_int['limpio'])
+    clf_texto = SVC(kernel='linear', probability=True, random_state=42)
+    clf_texto.fit(X_vec, df_int['intencion'])
+
+cnn_visual = tf.keras.models.load_model("modelo_visual_resnet50.keras")
 
 clases_docs = ["email", "resume", "scientific_publication"]
 
@@ -45,33 +66,23 @@ respuestas_documentos = {
     "ambiguo": "Documento visual con baja confianza (< 75%). Por seguridad no puedo confirmar el tipo de archivo; escribe qué trámite deseas realizar."
 }
 
-# memoria de sesion del agente
 memoria_agente = {
     "ultimo_doc": None,
     "ultima_intencion": None
 }
 
-def limpiar_texto(texto):
-    texto = texto.lower()
-    texto = ''.join(c for c in unicodedata.normalize('NFD', texto) if unicodedata.category(c) != 'Mn')
-    texto = re.sub(r'[^a-z0-9\s]', '', texto)
-    tokens = word_tokenize(texto, language='spanish')
-    tokens = [stemmer.stem(t) for t in tokens if t not in stops and len(t) > 1]
-    return " ".join(tokens)
-
 def predecir_texto(msg, umbral=0.25):
     limpio = limpiar_texto(msg)
     x = vec_texto.transform([limpio])
     probs = clf_texto.predict_proba(x)[0]
-    
-    # detectar hasta 2 intenciones que superen el umbral
+
     detectadas = []
     for i, p in enumerate(probs):
         if p >= umbral:
             detectadas.append((str(clf_texto.classes_[i]), float(p)))
-    
+
     detectadas.sort(key=lambda item: item[1], reverse=True)
-    
+
     if not detectadas:
         return [("fallback", float(np.max(probs)))]
     return detectadas[:2]
@@ -83,8 +94,7 @@ def predecir_imagen(ruta_img, umbral=0.75):
     probs = cnn_visual.predict(arr, verbose=0)[0]
     idx = int(np.argmax(probs))
     conf = float(probs[idx])
-    
-    # filtro de seguridad del 75%
+
     if conf < umbral:
         return "ambiguo", conf
     return clases_docs[idx], conf
@@ -98,7 +108,6 @@ def ejecutar_agente(texto="", ruta_imagen=None):
     pasos_agente = []
     respuesta_final = []
 
-    # 1. Procesar entradas disponibles (texto e imagen)
     if texto and texto.strip():
         intenciones_txt = predecir_texto(texto)
         intencion, conf_txt = intenciones_txt[0]
@@ -109,7 +118,6 @@ def ejecutar_agente(texto="", ruta_imagen=None):
         tipo_doc, conf_vis = predecir_imagen(ruta_imagen)
         pasos_agente.append(f"Visión detectó '{tipo_doc}' (confianza: {conf_vis:.2f})")
 
-    # 2. Cruzar modalidades y revisar memoria de sesion
     if intenciones_txt and tipo_doc:
         folio = f"BAL-{random.randint(1000, 9999)}"
         for intent, _ in intenciones_txt:
