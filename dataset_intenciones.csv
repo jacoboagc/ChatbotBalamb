@@ -1,0 +1,145 @@
+texto,intencion
+hola buenos dias,saludo
+buenas tardes asistente,saludo
+que tal como estas,saludo
+hola buen dia,saludo
+buenas noches ocupo ayuda,saludo
+oye hola una pregunta,saludo
+saludos tengo una duda,saludo
+hola que tal buenos dias,saludo
+buenas tardes me puedes ayudar,saludo
+holaa buen dia,saludo
+que onda buenos dias,saludo
+hola necesito informacion,saludo
+hola me podrias atender,saludo
+buenos dias quisiera hacer una consulta,saludo
+hola que tal buenas tardes,saludo
+saludos cordiales necesito orientacion,saludo
+cuales son los requisitos para inscribirme,inscripcion_costos
+cuanto cuesta la colegiatura mensual,inscripcion_costos
+que papeles piden para inscripcion,inscripcion_costos
+cuando se pagan las colegiaturas y cuanto es,inscripcion_costos
+precio de inscripcion y mensualidad,inscripcion_costos
+quiero reinscribir a mi hijo que necesito,inscripcion_costos
+donde pago la colegiatura y cual es el costo,inscripcion_costos
+requisitos y costos de nuevo ingreso,inscripcion_costos
+cuanto sale estudiar ahi al mes,inscripcion_costos
+informacion sobre pagos y reinscripciones,inscripcion_costos
+que documentos llevo para inscribir,inscripcion_costos
+cual es el monto de la inscripcion,inscripcion_costos
+fecha limite de pago de colegiatura y recargos,inscripcion_costos
+aceptan pago con tarjeta o transferencia para mensualidad,inscripcion_costos
+cuando toca pagar la inscripcion semestral,inscripcion_costos
+tienen becas o descuentos en el pago de colegiatura,inscripcion_costos
+cuando empiezan las clases este semestre,calendario_escolar
+cuales son las fechas de examenes parciales,calendario_escolar
+cuando salimos de vacaciones,calendario_escolar
+puedes pasarme el calendario escolar,calendario_escolar
+que dia son los examenes finales,calendario_escolar
+cuando termina el semestre,calendario_escolar
+fechas importantes del ciclo escolar,calendario_escolar
+en que fecha entramos a clases,calendario_escolar
+cuando es el periodo de evaluaciones,calendario_escolar
+dias festivos y vacaciones del calendario,calendario_escolar
+cuando se acaba el ciclo escolar,calendario_escolar
+fechas de inicio y fin de curso,calendario_escolar
+que dias aplican examenes extraordinarios,calendario_escolar
+cuando es la semana de evaluaciones parciales,calendario_escolar
+hay puente o suspension de labores este mes,calendario_escolar
+fechas oficiales de entrega de boletas y calificaciones,calendario_escolar
+donde consigo la lista de materiales,materiales_libros
+que libros vamos a usar este semestre,materiales_libros
+venden los utiles escolares en la escuela,materiales_libros
+donde esta la libreria de la prepa,materiales_libros
+cuales son los libros de texto requeridos,materiales_libros
+lista de utiles para primer semestre,materiales_libros
+puedo comprar los materiales en linea,materiales_libros
+que cuadernos y libros necesito comprar,materiales_libros
+informacion de la libreria escolar,materiales_libros
+donde checo los materiales por materia,materiales_libros
+necesito la lista de libros del curso,materiales_libros
+costo y venta de utiles escolares,materiales_libros
+cuando abren la libreria para comprar paquetes de libros,materiales_libros
+piden bata de laboratorio o calculadora cientifica,materiales_libros
+donde descargo el listado oficial de bibliografia,materiales_libros
+se pueden usar libros de texto de semestres pasados,materiales_libros
+olvide la contraseña de mi correo institucional,recuperar_contrasena
+no puedo entrar a mi cuenta perdi la clave,recuperar_contrasena
+como recupero mi acceso al portal de alumnos,recuperar_contrasena
+se me olvido mi password del correo,recuperar_contrasena
+no me deja iniciar sesion dice contraseña incorrecta,recuperar_contrasena
+ayuda para restablecer mi clave de acceso,recuperar_contrasena
+bloquee mi cuenta institucional como la recupero,recuperar_contrasena
+no recuerdo mi contraseña de alumno,recuperar_contrasena
+donde cambio mi clave olvidada,recuperar_contrasena
+problemas de acceso a mi correo escolar,recuperar_contrasena
+perdi mi contraseña y no puedo entrar,recuperar_contrasena
+restablecer acceso al sistema escolar,recuperar_contrasena
+no me llega el codigo de verificacion para cambiar contraseña,recuperar_contrasena
+quiero actualizar mi nip o clave de usuario estudiantil,recuperar_contrasena
+mi cuenta institucional aparece suspendida por intentos fallidos,recuperar_contrasena
+soporte tecnico para desbloquear matricula y correo,recuperar_contrasena
+no puedo subir mi tarea a la plataforma,envio_tareas
+me marca error al entregar el archivo pdf,envio_tareas
+cuanto debe pesar el archivo de la tarea,envio_tareas
+no me deja cargar mi trabajo en formato word,envio_tareas
+error al adjuntar tarea en el portal,envio_tareas
+que formato aceptan para entregar tareas,envio_tareas
+mi archivo pesa mucho y no sube la tarea,envio_tareas
+tengo problemas para enviar mi actividad en pdf,envio_tareas
+no carga el documento de mi tarea,envio_tareas
+como subo un trabajo que falla en plataforma,envio_tareas
+formato permitido para entrega de trabajos,envio_tareas
+falla al subir archivo docx de tarea,envio_tareas
+el boton de enviar entrega no responde en el buzon,envio_tareas
+puedo subir mi proyecto comprimido en zip o solo pdf,envio_tareas
+se cerro la entrega de la tarea antes de subir mi archivo,envio_tareas
+como comprimo mi documento para que pese menos de 20 megas,envio_tareas
+no funciona mi camara en la clase en linea,soporte_plataforma
+tengo problemas con canvas en mi sesion,soporte_plataforma
+no se escucha mi microfono en la clase virtual,soporte_plataforma
+donde veo las clases grabadas en canvas,soporte_plataforma
+no me deja entrar a la sesion en linea,soporte_plataforma
+falla el audio y video en la plataforma,soporte_plataforma
+como entro a mi clase virtual desde tablet,soporte_plataforma
+canvas no carga mi clase en vivo,soporte_plataforma
+problemas de microfono y camara en sesion,soporte_plataforma
+no encuentro la grabacion de la clase de hoy,soporte_plataforma
+error al conectar a videoconferencia en canvas,soporte_plataforma
+mi correo no entra a la sesion de canvas,soporte_plataforma
+no me aparecen mis materias inscritas en el tablero de canvas,soporte_plataforma
+el enlace de zoom o teams dentro de canvas marca error,soporte_plataforma
+se congela la pantalla compartida durante la clase virtual,soporte_plataforma
+como configuro las notificaciones de canvas en mi celular,soporte_plataforma
+cual es el telefono de las oficinas,contacto_soporte
+quiero hablar con una persona o asesor,contacto_soporte
+en que horario atienden en ventanilla,contacto_soporte
+numero de whatsapp de la direccion,contacto_soporte
+necesito contactar al coordinador academico,contacto_soporte
+donde estan ubicadas las oficinas administrativas,contacto_soporte
+tienen algun numero telefonico para llamar,contacto_soporte
+quiero atencion personalizada con un director,contacto_soporte
+a que hora abren la ventanilla de atencion,contacto_soporte
+telefono de contacto de la preparatoria,contacto_soporte
+con quien me comunico para atencion directa,contacto_soporte
+horario de atencion telefonica de oficinas,contacto_soporte
+correo electronico directo de control escolar y direccion,contacto_soporte
+puedo agendar una cita presencial con el coordinador,contacto_soporte
+extension telefonica del departamento de servicios escolares,contacto_soporte
+donde puedo ir a hacer un tramite en persona,contacto_soporte
+muchas gracias por la ayuda,despedida
+nos vemos luego gracias,despedida
+hasta luego eso seria todo,despedida
+adios gracias por la informacion,despedida
+bye nos vemos pronto,despedida
+ya quedo claro gracias,despedida
+seria todo por hoy hasta luego,despedida
+mil gracias buen dia,despedida
+listo gracias por atenderme,despedida
+adios que tengas buen dia,despedida
+ya no tengo mas dudas gracias,despedida
+nos vemos despues adios,despedida
+excelente muchas gracias por resolver mi duda,despedida
+me retiro gracias por su atencion,despedida
+perfecto ya quedo todo resuelto adios,despedida
+gracias por el apoyo hasta pronto,despedida
